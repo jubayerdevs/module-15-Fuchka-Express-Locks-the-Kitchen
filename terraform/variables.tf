@@ -4,3 +4,14 @@ variable "ssh_cidr" { type=string, description="Your public IP only, e.g. 203.0.
 variable "ami_id" { type=string, description="Current Amazon Linux AMI ID for the region" }
 variable "instance_type" { type=string, default="t3.micro" }
 variable "zabbix_server_ip" { type=string, default="CHANGE_ME" }
+variable "db_password" {
+  description = "Database password"
+  type        = string
+  sensitive   = true
+}
+
+variable "dockerhub_token" {
+  description = "Docker Hub access token"
+  type        = string
+  sensitive   = true
+}

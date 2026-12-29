@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: fuchka-api
+  namespace: fuchka-module15
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: fuchka-api
+
+  template:
+    metadata:
+      labels:
+        app: fuchka-api
+
+    spec:
+      containers:
+        - name: fuchka-api
+
+          image: nginx:1.27
+
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+
+            limits:
+              cpu: "500m"
+              memory: "256Mi"
+
+          ports:
+            - containerPort: 80
